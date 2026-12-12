@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SN3SWWMDKX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-SN3SWWMDKX');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>NMR Spectroscopy: interactive visualisations</title>
+<link rel="canonical" href="https://chem-ed.github.io/NMR/">
+<meta name="description" content="Free interactive visualisations of NMR spectroscopy: multiplets, coupling constants and satellites. By Euan Doidge, Imperial College London.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23154734'/%3E%3Cpath d='M3 24h7V15v9h5V6v18h4V6v18h3V15v9h7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--green:#154734;--bg:#f3f7f4;--card:#fff;--text:#17231e;--muted:#4d5f56;--link:#154734;--line:#d5e2da;--mint:#c4eed0}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0d1713;--card:#15231d;--text:#e7f0eb;--muted:#a9bcb2;--link:#8fd8a8;--line:#294036}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:1.0625rem/1.55 "Source Sans 3",system-ui,sans-serif}
+.wrap{width:min(1040px,100% - 2.5rem);margin:0 auto}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible{outline:3px solid #6dd58c;outline-offset:3px}
+header{background:var(--green);color:#fff;padding-top:2rem}
+h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 .75rem}
+header p{font-size:1.1rem;max-width:36rem;margin:0 0 1.1rem;color:#e3f4e9}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-block;padding:.45rem 1rem;border-radius:8px;border:2px solid var(--mint);font:600 1rem/1.4 inherit;font-family:inherit;text-decoration:none;cursor:pointer;background:transparent;color:#fff}
+.btn.solid{background:var(--mint);color:#0a3818}
+.btn:hover{filter:brightness(1.12)}
+#trace{display:block;width:100%;height:80px;margin-top:.75rem}
+#trace path{fill:none;stroke:var(--mint);stroke-width:2;vector-effect:non-scaling-stroke}
+h2{font-size:1.75rem;line-height:1.2;margin:0 0 1.25rem}
+main{padding:2.25rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:1rem}
+.tool{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--text);text-decoration:none}
+.tool:hover{border-color:var(--link);box-shadow:0 8px 24px rgba(21,71,52,.18)}
+.tool img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.tool div{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;flex:1}
+.tool h3{margin:0 0 .4rem;font-size:1.15rem;color:var(--link)}
+.tool p{font-size:.95rem;line-height:1.45;margin:0 0 .6rem;color:var(--muted)}
+.tool span{margin-top:auto;font-weight:600;color:var(--link);text-decoration:underline}
+.papers{margin-top:2.5rem}
+.paper{background:var(--green);color:#fff;border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.paper h3{font-size:1.15rem;line-height:1.3;margin:0 0 .4rem}
+.paper p{max-width:46rem;margin:0 0 .9rem}
+footer{border-top:1px solid var(--line);padding:1.5rem 0 2.5rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>NMR Spectroscopy</h1>
+    <p>Use these interactive visualisations to explore some concepts in NMR spectroscopy.</p>
+    <div class="actions">
+      <a class="btn solid" href="#tools">Explore the visualisations</a>
+      <a class="btn" href="#articles">Published articles</a>
+    </div>
+    <svg id="trace" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2 id="tools">Visualisations</h2>
+  <div class="grid">
+    <!-- NEW VISUALISATION: copy one whole <a class="tool"> block, paste it where you want it,
+         then change the link, image (put it in Home/), title and text. The grid rearranges itself. -->
+    <a class="tool" href="https://chem-ed.github.io/NMR_doublets-and-triplets/">
+      <img loading="lazy" src="Home/6cf3e066306d76dfcd2d4a2d0b19fb29.jpg" alt="Spectrum showing two groups of three peaks">
+      <div><h3>Doublets and triplets</h3>
+      <p>When is a multiplet a ‘doublet of triplets’, or a ‘triplet of doublets’? Alter the size of the coupling constants to see what happens.</p>
+      <span>Open visualisation</span></div>
+    </a>
+    <a class="tool" href="https://chem-ed.github.io/NMR_multiplet/">
+      <img loading="lazy" src="Home/3133a0573369ced7eb6d1ae2065b713b.jpg" alt="Spectrum showing a nine-line multiplet">
+      <div><h3>Multiplet simulator</h3>
+      <p>Pick the number of each nuclei, their nuclear spin, and the coupling constants, and see what multiplet appears. Try changing these variables to see what happens to the multiplet.</p>
+      <p>Couples up to 3 different environments, for 100% abundant nuclei only.</p>
+      <span>Open simulator</span></div>
+    </a>
+    <a class="tool" href="https://chem-ed.github.io/NMR_satellites/">
+      <img loading="lazy" src="Home/c1d990bf21147eb492ac08772f0399fd.jpg" alt="Spectrum showing a doublet with small satellite peaks">
+      <div><h3>Introducing satellites</h3>
+      <p>See how coupling to a nucleus with less than 100% natural abundance produces satellites. Alter the abundance and coupling constants to see what happens.</p>
+      <span>Open visualisation</span></div>
+    </a>
+    <a class="tool" href="https://chem-ed.github.io/NMR_multiplet-advanced/">
+      <img loading="lazy" src="Home/e54e4ada19188271d7a8e54c39942320.jpg" alt="Spectrum showing a multiplet with satellite peaks">
+      <div><h3>Advanced multiplet simulator</h3>
+      <p>Pick the number of each nuclei, their nuclear spin, and the coupling constants, and see what multiplet appears. Try changing these variables to see what happens to the multiplet.</p>
+      <p>Also allows coupling to &lt;100% nuclei (giving satellites), with variable natural abundance.</p>
+      <span>Open simulator</span></div>
+    </a>
+  </div>
+
+  <section class="papers" id="articles">
+    <h2>Published articles</h2>
+
+    <!-- NEW ARTICLE: copy one whole <article> block, paste it above the others (newest first) and edit it. -->
+    <article class="paper">
+      <h3>Simple Web-Based Interactive Visualizations to Illustrate and Explore Concepts in NMR Spectroscopy</h3>
+      <p class="cite">Euan D. Doidge. Simple Web-Based Interactive Visualizations to Illustrate and Explore Concepts in NMR Spectroscopy. <cite>J. Chem. Educ.</cite> 14 October 2025; 102 (10): 4519–4529. https://doi.org/10.1021/acs.jchemed.5c00985</p>
+      <div class="actions">
+        <a class="btn solid" href="https://doi.org/10.1021/acs.jchemed.5c00985">Read the article</a>
+        <button class="btn copy" type="button">Copy citation</button>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><a href="https://www.imperial.ac.uk/people/e.doidge">Euan Doidge</a>, Department of Chemistry, Imperial College London</div>
+</footer>
+
+<script>
+// Header trace: a triplet of doublets
+const peaks = [];
+[[-150,1],[0,2],[150,1]].forEach(([o,h]) => [-28,28].forEach(d => peaks.push([500+o+d,h*62])));
+let path = '';
+for (let x = 0; x <= 1000; x++) {
+  const y = peaks.reduce((s,[c,h]) => s + h/(1+((x-c)/2.5)**2), 0);
+  path += (x ? 'L' : 'M') + x + ' ' + (140-y).toFixed(1);
+}
+document.querySelector('#trace path').setAttribute('d', path);
+
+document.querySelectorAll('.copy').forEach(button => {
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.closest('.paper').querySelector('.cite').textContent);
+      button.textContent = 'Citation copied';
+    } catch (e) {
+      button.textContent = 'Couldn’t copy, select the text above';
+    }
+  });
+});
+</script>
+</body>
+</html>
